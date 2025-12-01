@@ -1,40 +1,98 @@
+print()
+print("Welcome To Inventory list Analyzer :- ")
+print()
+items = []
+eachqt = []
+catset = []
+count = 0
+quanct = 0
+
 while True:
-    print()
-    print('Welcome to Bill Splitter App !!')
-    print('******************************************************')
-    print()
-    fbill = float(input('Enter Your Total Bill Amount (in ₹) :- '))
-    if fbill <= 0:
-        print('Please Enter Valid Amount...!!')
-    npeople = int(input('Enter Number Of People :- '))
-    if npeople <= 0:
-        print('Please Enter Valid Number Of People...!!')
-    tiper = int(input('Enter Tip Percentage (0/5/10/15/20) :- '))
-    print()
-    print('******************************************************')
-    print()
-    print('------------------------------------------------')
+    choice = input("Do You Want To Continue Add items (y/n) :- ")
+    
+    if choice == 'y':
+        name = input("Enter The Name Of Your Item :- ")
+        catg = input("Enter The category of it :- ")
+        quan = int(input("Enter The  Quantity Of This Item :- "))
+        item = {
+            'name' : name,
+            'category' : catg,
+            'quantity' : quan
+            }
+        items.append(item)
+        eachqt.append(quan)
+        catset.append(catg)
+        count += 1
+        quanct += quan
+    elif choice == 'n':
+        break
+    else:
+        print("Please Enter The Valid Choice...!!")
+print()
+print()
+print('=========== Inventory Summary ================')
+print()
+print(f"The Total Number Of items = {count}")
+print()
+print(f"The Total Quantity Of All items Is :- {quanct}")
+avgct = quanct / count
+print()
+print(f"The Average Quantity Per Item Is :- {avgct}")
+print()
+mxqun = max(eachqt)
+minquan = min(eachqt)
+for itm in items:
+    if (itm['quantity'] == mxqun):
+        print(f"The Most Stocked item Is {itm['name']}  ({itm['quantity']} units) .")
+        break
+for itm in items:
+    if (itm['quantity'] == minquan):
+        print(f"The Least Stocked Item Is {itm['name']} ({itm['quantity']} units) .")
+        break
+print()
+print('==============================================')
+print()
+print('----------------------------------------------')
+print()
+print()
+print(f"The Unique Categories In Inventory : {catset}")
+print()
+print()
+print('----------------------------------------------')
+print()
+print("Items Sorted By Quantity ( High To Low ) :")
+print()
+print()
+# eachqt.sort()
+# eachqt.reverse()
 
-    tipam = (tiper/100)*fbill
-    tobill = tipam + fbill
-    eachbill = tobill/npeople
+sortedList =  sorted(items, key=lambda x: x['quantity'], reverse=True)
 
-    print('Tip Amount (in ₹) :- ',end='')
-    print('₹',end='')
-    print(tipam)
-    print('Total Bill (With Tip) (in ₹) :- ',end='')
-    print('₹',end='')
-    print(tobill)
-    print('Each Person Should Pay (in ₹) :- ',end='')
-    print('₹',end='')
-    print(eachbill)
-    print('------------------------------------------------')
-    print()
-    print()
-    y = 1
-    n = 0
+print("Soretd List >> ",sortedList)
 
-    achoice = input('Would You Like To Calculate Another Bill ? (y/n) :- ')
-    if(achoice == 'n'):
-        print('Thank You...!!')
-    break
+
+# while True:
+#     rw = 0
+#     sim = 1
+
+#     for ittm in items:
+#         # if ittm['quantity'] == eachqt[rw]:
+#         #     print(f"{sim}. {ittm['name']} - {eachqt[rw]}")
+#         #     rw+=1
+#         #     sim+=1
+#         ittm['quantity']
+#     break
+print()
+print()
+print('----------------------------------------------')
+print()
+print('Categories In Alphabetical Order :')
+print()
+catset.sort()
+bis = 1
+for a in range(0,len(catset)):
+    print(f'{bis} . {catset[a]}')
+    bis+=1
+print()
+print()
+print('================ End Of Report ================')
